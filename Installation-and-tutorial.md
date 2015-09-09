@@ -63,7 +63,7 @@ For example, you can apply different filter and choose which connection you want
 In this section, I will walk you through a simple index and search case using the engine and plugin. 
 
 ### Preparing the data
-Suppose we have a binary file [zlibwapi.dll](https://github.com/steven-hh-ding/Kam1n0-Plugin-IDA-Pro/blob/master/example/zlibwapi.dll) from zlib 2.7. We suggest you to try this binary file first as to be consistent with following descriptions; however, you still can have your own choice of binary file.  We copy this binary as ```zlibwapi.dll``` and ```zlibwapi2.dll```. We try to index the first binary file and search the second one against the second binary file. 
+Suppose we have a binary file [zlibwapi.dll](https://raw.githubusercontent.com/steven-hh-ding/Kam1n0-Plugin-IDA-Pro/master/example/zlibwapi.dll) from zlib 2.7. We suggest you to try this binary file first as to be consistent with following descriptions; however, you still can have your own choice of binary file.  We copy this binary as ```zlibwapi.dll``` and ```zlibwapi2.dll```. We try to index the first binary file and search the second one against the second binary file. 
 
 ### Start the engine
 To start with, we need to start the kam1n0 storage and search engine. You can run it from apps in your start menu or desktop shortcut (if you chose to create one).
