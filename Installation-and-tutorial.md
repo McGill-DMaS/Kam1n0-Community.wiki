@@ -57,7 +57,81 @@ Even though you can select functions at the popup menu of the IDA's *Function Wi
 
 
 
-For example, you can apply different filter and choose which connection you want to use to search/index them
+For example, you can apply different filter and choose which connection you want to use to search/index them.
 
+## Walk-through example
+In this section, I will walk you through a simple index and search case using the engine and plugin. 
+
+### Preparing the data
+Suppose we have a binary file [zlibwapi.dll](https://github.com/steven-hh-ding/Kam1n0-Plugin-IDA-Pro/blob/master/example/zlibwapi.dll) from zlib 2.7. We suggest you to try this binary file first as to be consistent with following descriptions; however, you still can have your own choice of binary file.  We copy this binary as ```zlibwapi.dll``` and ```zlibwapi2.dll```. We try to index the first binary file and search the second one against the second binary file. 
+
+### Start the engine
+To start with, we need to start the kam1n0 storage and search engine. You can run it from apps in your start menu or desktop shortcut (if you chose to create one).
+
+![image](https://cloud.githubusercontent.com/assets/8474647/9767402/1303ad08-56ec-11e5-8379-04d7007d5d5c.png)
+ 
+Basically it is a console application. It is ok to see bunches of errors at the first run (the engine cannot find lots of thing and trying to create them). Please note that if you choose a system path to be the storage directory, you need to have the engine run as administrator. 
+
+If it popups a browser with a login page as shown below, it means it is running as expected. The default username and password are both ```admin```. You can change it later after you are logged in. At this moment you can close the browser first. We can manage it through IDA plugin. P
+
+![login](https://cloud.githubusercontent.com/assets/8474647/9767556/c6e50cf4-56ec-11e5-8f41-e3f9a0668050.png)
+
+### Indexing
+
+Open IDA-Pro and disassemble the ```zlibwapi.dll``` binary file as usually you do. Click on the manage connection button at the toolbar ![cnn](https://cloud.githubusercontent.com/assets/8474647/9767812/03b32f16-56ee-11e5-9284-c628c33e4031.png). You are now able to review and edit connections of the plugin. There is already a default connection for local engine. These connections will be stored for future use. 
+
+![cnnw](https://cloud.githubusercontent.com/assets/8474647/9767976/efda63d2-56ee-11e5-9cff-e15a68fa7312.png)
+
+To index the functions, click at the ```index selected functions``` button at the toolbar (or other aforementioned location ). Check the ```Selected all functions``` option; and click the ```Index``` button (shown as Step 1, 2 and 3 in the image below). Each indexed binary is uniquely identified by its path and each indexed function is uniquely identified by its binary's id and its starting ea address. 
+
+![image](https://cloud.githubusercontent.com/assets/8474647/9768328/dc0c1e02-56f0-11e5-9c12-3f231a299159.png)
+
+Wait until the indexing process finishes as shown in the progress form. You may need to scroll down the list. Press the ok button to close the form. 
+
+![image](https://cloud.githubusercontent.com/assets/8474647/9768256/7eed4cbe-56f0-11e5-9080-d747454bb2c9.png)
+
+## Search and add comments
+Open IDA-Pro and disassemble the target ```zlibwapi2.dll``` binary file as usually you do. Click on the ```search selected functions``` button at the toolbar ![image](https://cloud.githubusercontent.com/assets/8474647/9768419/95e4bba4-56f1-11e5-8c42-9bee9a5cba28.png). Suppose we want to search the ```alder32``` and ```compress2```. Select them using ctrl+click on the list. Click on the search button. (As the Step 1 and Step 2 shown in picture below)
+
+![image](https://cloud.githubusercontent.com/assets/8474647/9768549/61d0de0a-56f2-11e5-81ba-df77b27c4955.png)
+
+The search should end in seconds. You will beable to see a progress form and the ```clone graph view```. 
+
+![image](https://cloud.githubusercontent.com/assets/8474647/9768653/0ddec586-56f3-11e5-8630-d51ec9e326be.png)
+
+The graph view can be drag by mouse and zoom in/out by scrolling. Different circle with different name stands for different function. Different color stands for different binary. A link between two nodes represents their similarity. The two blue circles are our selected functions. By double-clicking on the ```compress2``` node (blue color), we open the ```clone list``` window as shown below:
+
+![image](https://cloud.githubusercontent.com/assets/8474647/9768785/e8abe7ca-56f3-11e5-814f-9d9c377db3c1.png)
+
+Basically it lists all the connected node with more details about similarity and binary name. You may notice that there are three view to inspect each result: 
+
+![image](https://cloud.githubusercontent.com/assets/8474647/9768873/861dda4a-56f4-11e5-901c-9a64aad17b00.png)
+
+
+### The flow view: 
+
+Basically this view explores cloned control flow graph structure between two functions. The cloned areas will be highlighted in different convex hub. In this example, there is only one cloned sub-graph; thus there is only one convex hub. Currently we ignore blocks with length less than 4. Both graphs can be zoom in/out and dragged. We provided a scroll (blue) for each of them. 
+
+![image](https://cloud.githubusercontent.com/assets/8474647/9768939/f43b4ca6-56f4-11e5-9094-f066cbc999ea.png)
+
+
+### The text-diff view
+
+This view tries to fully allies two assembly function. It is useful to compare two functions with high degree of similarity. The lines with red background mean deletion; and the lines with green background mean addition. 
+
+![image](https://cloud.githubusercontent.com/assets/8474647/9769084/d348879c-56f5-11e5-87fe-fc0ebb29987a.png)
+
+
+
+### The Clones view
+
+This view lists different cloned sub-graphs and compares their differences. The panel below two text views lists these cloned sub-graphs as cloned groups. Each group consists of pairs of cloned basic block between two function. These basic blocks belong to the same group since they can be connected in the control flow. By clicking on each clone pair, the above two text view will jump to corresponding blocks and compare their differences. 
+
+![image](https://cloud.githubusercontent.com/assets/8474647/9769340/938bbbb8-56f7-11e5-9309-1d170e2adf71.png)
+
+
+At this clone view, you are able to add rich comment to each line of assembly code for each function. Move the mouse to the line that you want to leave some comment, and click on the ```+``` button to show the comment form. Markdown language is supported. 
+
+![image](https://cloud.githubusercontent.com/assets/8474647/9769527/bddc1bf0-56f8-11e5-99ca-e7d7263b8774.png)
 
 
