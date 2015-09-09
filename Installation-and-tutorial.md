@@ -1,3 +1,4 @@
+
 #Installation
 
 The current distribution of Kam1n0 plugin for IDA-Pro is bundled with a local Kam1n0 engine. In order to have it working properly, you need the following dependencies:
@@ -13,15 +14,22 @@ At the end of installation, the installer will ask you to select the path to sto
 #Tutorial
 This tutorial introduces basic functionalities and walk you through a simple index and search example. The kam1n0 engine provides you functionalities to index and search assembly functions. The plugin provides following interfaces:
 
-* **Search current function**
+* **Search current function**: search the function at current EA address. It can be access by:
 
-* [Search selected functions]
 
-* [Index current function]
 
-* [Index selected functions]
+* **Search selected functions**
 
-* [Index selected functions]
+* **Index current function**
+
+* **Index selected functions**
+
+* **Index selected functions**
+
+* **Manage connections**
+
+* **Manage storage**
+
 
 
 
