@@ -1,3 +1,7 @@
+# What is Kam1n0?
+
+Kam1n0 is a scalable system that supports assembly code clones search. It allows a user to first index a (large) collection of binaries, and then search for the code clones of a given target function or a give target binary file. Kam1n0 plugin is a plugin for IDA-Pro user to perform the indexing the searching capabilities on Kam1n0 via the IDA user interface.
+
 # Installation
 
 The current distribution of Kam1n0 plugin for IDA-Pro is bundled with a local Kam1n0 engine. In order to have it working properly, you need the following dependencies:
@@ -5,7 +9,7 @@ The current distribution of Kam1n0 plugin for IDA-Pro is bundled with a local Ka
 * [Required] The latest 8.x JRE/JDK distribution from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/index.html) (x64/x86).
 * [Required] The latest version of IDA Pro with the python plugin [idapython](https://code.google.com/p/idapython/) plugin installed. The python plugin and runtime should have already been shipped with IDA-Pro. Re-install IDA-Pro if necessary. 
 
-It is pretty simple to install. Download the latest ```.msi``` installation file for Windows at our [release page](https://github.com/steven-hh-ding/Kam1n0-Plugin-IDA-Pro/releases). Follow the instructions to install the plugin and runtime. Please note that the plugin has to be installed at the IDA-Pro plugins directory which is located at ```$IDA_PRO_PATH$/plugins```. The installer will validate the path. 
+Next, download the latest ```.msi``` installation file for Windows at our [release page](https://github.com/steven-hh-ding/Kam1n0-Plugin-IDA-Pro/releases). Follow the instructions to install the plugin and runtime. Please note that the plugin has to be installed at the IDA-Pro plugins directory which is located at ```$IDA_PRO_PATH$/plugins```. For example, the path could be ```C:\Program Files (x86)\IDA 6.8\plugins```. The installer will validate the path. 
 
 # Where it stores your data
 At the end of installation, the installer will ask you to select the path to store local data. All the data and log files will be stored there. Also it creates a folder ```~/Kam1n0/``` to store plugin data and errors. The local kam1n0 engine can be found at the installation path. You can customize its configuration file ```kam1n0-conf.xml```.
