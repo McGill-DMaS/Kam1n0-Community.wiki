@@ -11,8 +11,8 @@ The current distribution of Kam1n0 plugin for IDA-Pro is bundled with a local Ka
 
 Next, download the latest ```.msi``` installation file for Windows at our [release page](https://github.com/steven-hh-ding/Kam1n0-Plugin-IDA-Pro/releases). Follow the instructions to install the plugin and runtime. Please note that the plugin has to be installed at the IDA-Pro plugins directory which is located at ```$IDA_PRO_PATH$/plugins```. For example, the path could be ```C:\Program Files (x86)\IDA 6.8\plugins```. The installer will validate the path. 
 
-# Where it stores your data
-At the end of installation, the installer will ask you to select the path to store local data. All the data and log files will be stored there. Also it creates a folder ```~/Kam1n0/``` to store plugin data and errors. The local kam1n0 engine can be found at the installation path. You can customize its configuration file ```kam1n0-conf.xml```.
+# Where does Kam1n0 store the data?
+At the end of installation, the installer will ask you to select the path for storing local data. All the data and log files will be stored there. Also it creates a folder ```~/Kam1n0/``` to store plugin data and errors. The local kam1n0 engine can be found at the installation path. You can customize its configuration file ```kam1n0-conf.xml```.
 
 # Tutorial
 This tutorial will firstly introduce Kam1n0's basic functionalities; and then walk you through a simple index and search example. 
@@ -64,10 +64,10 @@ Even though you can select functions at the popup menu of the IDA's *Function Wi
 For example, you can apply different filter and choose which connection you want to use to search/index them.
 
 ## Walk-through example
-In this section, I will walk you through a simple index and search case using the engine and plugin. 
+Let's go through a simple index and search case using the engine and plugin. 
 
 ### Preparing the data
-Suppose we have a binary file [zlibwapi.dll](https://github.com/steven-hh-ding/Kam1n0-Plugin-IDA-Pro/raw/master/example/zlibwapi.dll) from zlib 2.7. We suggest you to try this binary file first as to be consistent with following descriptions; however, you still can have your own choice of binary file.  We copy this binary as ```zlibwapi.dll``` and ```zlibwapi2.dll```. We try to index the first binary file and search the second one against the second binary file. 
+Suppose we have a binary file [zlibwapi.dll](https://github.com/steven-hh-ding/Kam1n0-Plugin-IDA-Pro/raw/master/example/zlibwapi.dll) from zlib 2.7. This sample file is included in ```Kam1n0_windows.zip```. We suggest you to try this binary file first as to be consistent with following descriptions. You may index other binary files later as you wish.  We copy this binary as ```zlibwapi.dll``` and ```zlibwapi2.dll```. We try to index the first binary file and search the second one against the second binary file. 
 
 ### Start the engine
 To start with, we need to start the kam1n0 storage and search engine. You can run it from apps in your start menu or desktop shortcut (if you chose to create one).
@@ -137,4 +137,3 @@ This view lists different cloned sub-graphs and compares their differences. The 
 At this clone view, you are able to add rich comment to each line of assembly code for each function. Move the mouse to the line that you want to leave some comment, and click on the ```+``` button to show the comment form. Markdown language is supported. 
 
 ![image](https://cloud.githubusercontent.com/assets/8474647/9769527/bddc1bf0-56f8-11e5-99ca-e7d7263b8774.png)
-
